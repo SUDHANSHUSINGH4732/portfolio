@@ -1,34 +1,32 @@
 export const skills = [
   {
-    category: "Languages",
-    skills: ["Python"]
+    category: "Python & backend engineering",
+    description: "Production services, well-defined APIs, and asynchronous workflows.",
+    skills: ["Python", "Flask", "Django", "REST APIs", "Microservices", "Celery", "Redis", "Asynchronous Processing"]
   },
   {
-    category: "Frameworks",
-    skills: ["Flask", "Django", "REST APIs"]
+    category: "Machine learning & Document AI",
+    description: "Turning unstructured documents into reliable, structured data.",
+    skills: ["OCR", "HuggingFace Transformers", "T5", "Seq2seq Fine-tuning", "ROUGE Evaluation", "Exact Match Evaluation", "JSONL Dataset Pipelines"]
   },
   {
-    category: "ML / AI",
-    skills: ["HuggingFace Transformers", "T5 seq2seq", "ROUGE Evaluation", "JSONL Dataset Pipelines"]
+    category: "Databases & cloud",
+    description: "Relational data, secure document storage, and cloud delivery.",
+    skills: ["PostgreSQL", "MySQL", "SQLite", "AWS", "AWS S3", "AWS CloudFront"]
   },
   {
-    category: "DevOps",
-    skills: ["Docker", "Nginx", "Gunicorn", "NFS", "Cron Jobs", "Bitbucket Pipelines"]
+    category: "Infrastructure & deployment",
+    description: "Containerized services and infrastructure built for availability.",
+    skills: ["Docker", "Nginx", "Gunicorn", "NFS", "Load Balancing", "Linux"]
   },
   {
-    category: "Databases",
-    skills: ["PostgreSQL", "MySQL", "SQLite"]
+    category: "Automation & developer tools",
+    description: "Repeatable releases, background schedules, and version control.",
+    skills: ["Bitbucket Pipelines", "CI/CD", "Cron Jobs", "APScheduler", "Git", "Bitbucket"]
   },
   {
-    category: "Cloud",
-    skills: ["AWS S3"]
-  },
-  {
-    category: "Security",
-    skills: ["VAPT Remediation", "XSS/Clickjacking Prevention", "AES Encryption", "HTTPS"]
-  },
-  {
-    category: "Tools",
-    skills: ["Linux", "Git", "APScheduler", "Bitbucket"]
+    category: "Application security",
+    description: "Protecting sensitive data throughout fintech workflows.",
+    skills: ["VAPT Remediation", "XSS Prevention", "Clickjacking Prevention", "AES Encryption", "HTTPS", "Audit Logging"]
   }
 ];

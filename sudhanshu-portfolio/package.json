@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A dark and modern single-page developer portfolio for Sudhanshu Singh, showcasing skills, experience, and projects.",
   "main": "src/main.jsx",
-  "homepage": "https://SUDHANSHUSINGH4732github.io/portfolio",
+  "homepage": "https://sudhanshusingh4732.github.io/portfolio",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

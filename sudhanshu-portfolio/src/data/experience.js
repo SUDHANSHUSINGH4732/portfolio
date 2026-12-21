@@ -3,17 +3,18 @@ export const experience = [
     title: "Python Developer",
     company: "Meon Technologies",
     date: "July 2024 – Present",
+    summary: "Building and operating fintech platforms across document intelligence, digital signing, investor onboarding, and IPO management.",
     responsibilities: [
-      "Built OCR-based KYC microservice extracting Aadhaar, PAN, and bank details with 95%+ field accuracy, reducing manual verification time by ~70%.",
-      "Fine-tuned T5 seq2seq model on custom Aadhaar and PAN JSONL datasets using HuggingFace for structured JSON field extraction.",
-      "Developed eSign platform handling 1,000+ document signings/month with OTP authentication, audit trail, and secure PDF storage on AWS S3.",
-      "Built IPO bid management system with APScheduler for off-hours automation and concurrent multi-user submissions with zero downtime.",
-      "Developed REKYC platform with AES encryption for sensitive data and audit logging for regulatory compliance.",
-      "Configured Nginx as Load Balancer (Round Robin + Least Connections) across 2 app servers, reducing per-server load by ~50%.",
-      "Set up NFS shared storage across load-balanced Flask servers for consistent static file delivery.",
-      "Built CI/CD pipeline via Bitbucket Pipelines, cutting deployment time by ~40%.",
-      "Identified and resolved 10+ VAPT vulnerabilities (XSS, clickjacking, insecure headers) and enforced HTTPS.",
-      "Deployed all services using Docker + Gunicorn + Nginx with environment-specific configs in production."
+      "Built an OCR-based KYC microservice with 95%+ field accuracy, reducing manual verification time by approximately 70%.",
+      "Fine-tuned a T5 model with HuggingFace Transformers on custom Aadhaar and PAN datasets to extract structured JSON from OCR text.",
+      "Developed an eSign platform processing 1,000+ document signings per month, with OTP authentication, audit trails, and secure storage on AWS S3.",
+      "Built an IPO bid platform with APScheduler for off-hours automation and concurrent multi-user submissions.",
+      "Developed secure ReKYC workflows with field-level validation, AES encryption, and audit logging.",
+      "Configured Nginx load balancing across two application servers using Round Robin and Least Connections, reducing per-server load by approximately 50%.",
+      "Implemented NFS shared storage across Flask servers for consistent static file delivery.",
+      "Automated staging and production releases with Bitbucket Pipelines, reducing deployment time by approximately 40%.",
+      "Resolved 10+ VAPT vulnerabilities, including XSS, clickjacking, and insecure headers, and enforced HTTPS across services.",
+      "Deployed production services with Docker, Gunicorn, and Nginx using environment-specific configurations."
     ]
   }
 ];

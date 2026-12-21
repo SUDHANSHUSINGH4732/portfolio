@@ -1,47 +1,13 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
+import { profile } from '../../data/profile';
 
-const SocialLinks = () => {
-    const socialLinks = [
-        {
-            icon: FaGithub,
-            url: 'https://github.com/SUDHANSHUSINGH4732',
-            label: 'GitHub',
-        },
-        {
-            icon: FaLinkedin,
-            url: 'https://linkedin.com/in/sudhanshu-singh-621130226',
-            label: 'LinkedIn',
-        },
-        {
-            icon: FaEnvelope,
-            url: 'mailto:sudhanshusingh993614@gmail.com',
-            label: 'Email',
-        },
-    ];
-
-    return (
-        <div className="flex gap-4 justify-center md:justify-start">
-            {socialLinks.map((link, idx) => {
-                const Icon = link.icon;
-                const isEmail = link.label === 'Email';
-                return (
-                    <a
-                        key={idx}
-                        href={link.url}
-                        target={!isEmail ? '_blank' : '_self'}
-                        rel={!isEmail ? 'noopener noreferrer' : ''}
-                        className="group relative"
-                        title={link.label}
-                    >
-                        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-[#6c63ff]/20 to-[#00d4ff]/20 border border-[#6c63ff]/40 text-[#e0e0e0] hover:text-[#00d4ff] transition-all duration-300 hover:border-[#00d4ff] hover:shadow-lg hover:shadow-[#6c63ff]/30">
-                            <Icon size={20} />
-                        </div>
-                    </a>
-                );
-            })}
-        </div>
-    );
-};
-
-export default SocialLinks;
+export default function SocialLinks({ includeEmail = false }) {
+  return (
+    <div className="social-links">
+      {includeEmail && <a href={`mailto:${profile.email}`}><FiMail aria-hidden="true" /> Email me</a>}
+      <a href={profile.github} target="_blank" rel="noopener noreferrer"><FiGithub aria-hidden="true" /> GitHub <FiArrowUpRight aria-hidden="true" /></a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><FiLinkedin aria-hidden="true" /> LinkedIn <FiArrowUpRight aria-hidden="true" /></a>
+    </div>
+  );
+}

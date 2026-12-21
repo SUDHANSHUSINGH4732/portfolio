@@ -1,60 +1,52 @@
-# Sudhanshu Singh's Portfolio
+# Sudhanshu Singh’s portfolio
 
-Welcome to the portfolio website of Sudhanshu Singh, a Python Developer with over 2 years of experience in building production-grade microservices in the fintech domain. This single-page application showcases my skills, experience, and projects in a modern, dark-themed design.
+A personal portfolio for a Python backend developer working in fintech. It helps recruiters and engineering teams review professional projects, understand Sudhanshu’s contributions, download his résumé, and contact him.
 
-## Table of Contents
+## Run locally
 
-- [Installation](#installation)
-- [Usage](#usage)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Contact](#contact)
-
-## Installation
-
-To get started with this project, clone the repository and install the dependencies:
+From this directory, install dependencies and start Vite:
 
 ```bash
-git clone https://github.com/SUDHANSHUSINGH4732/sudhanshu-portfolio.git
-cd sudhanshu-portfolio
 npm install
-```
-
-## Usage
-
-To run the development server, use the following command:
-
-```bash
 npm run dev
 ```
 
-Open your browser and navigate to `http://localhost:3000` to view the portfolio.
+The development server uses port 3000. Use the URL printed by Vite if that port is already occupied. The configured Cloudflare preview hostname is allowed in `vite.config.js`; a tunnel must be running separately for that URL to work.
 
-## Features
+```bash
+npm run build
+npm run serve
+```
 
-- Dark and modern design with smooth scrolling and responsive layout.
-- Animated hero section with a typewriter effect for the subtitle.
-- Detailed experience section showcasing work at Meon Technologies.
-- Projects section with live demos and GitHub links.
-- Dynamic skills display using animated cards or tags.
-- Sticky navigation bar for easy access to different sections.
-- Footer with social media links and a personal note.
+The build writes static assets to `dist/`. It targets the domain root by default. For hosting under `/portfolio/`, build with `npm run build -- --base=/portfolio/` before deploying. The résumé URL follows the configured base path.
 
-## Technologies Used
+## What the site includes
 
-- React.js
-- Tailwind CSS
-- Vite
-- JavaScript
-- HTML
-- CSS
+- A clear introduction, résumé download, and direct email, GitHub, and LinkedIn links.
+- Six professional project summaries with filters and accessible detail dialogs covering the problem, personal contribution, result, and technology stack.
+- Work experience, core technical skills, education, and certifications.
+- A dedicated project-practice section explaining React API integration, responsive interfaces, and UI testing, with an example React → Flask → Database enquiry flow.
+- An interactive example of a KYC workflow, ambient backgrounds, and pointer/touch feedback.
+- Responsive navigation, keyboard support, and a persistent animation toggle that respects reduced-motion preferences.
+
+Company platform links are external sites and may require accounts. They are not public source-code repositories or guaranteed public demos. The KYC diagram is a simplified illustration, not live system monitoring.
+
+## Maintain content
+
+- `src/data/profile.js`: contact information and résumé path.
+- `public/Sudhanshu_Singh_Resume.pdf`: downloadable résumé. Rebuild after replacing it.
+- `src/data/projects.js`: project descriptions, contributions, results, and external links.
+- `src/data/experience.js` and `src/data/skills.js`: professional experience and core skills.
+- `src/components/ProjectPractice.jsx`: additional project practice and the example enquiry workflow.
+- `src/components/Credentials.jsx`: education and certifications.
+- `src/components/Hero.jsx` and `index.html`: introduction, highlights, and search/share descriptions.
+
+Keep dates and metrics aligned with the résumé. Describe personal contributions separately from platform capabilities, and distinguish additional project practice from professional expertise.
+
+Built with React, Vite, React Icons, CSS, and Tailwind CSS.
 
 ## Contact
 
-For inquiries or collaborations, feel free to reach out via:
-
-- Email: sudhanshusingh993614@gmail.com
-- LinkedIn: [Sudhanshu Singh](https://linkedin.com/in/sudhanshu-singh-621130226)
-- GitHub: [SUDHANSHUSINGH4732](https://github.com/SUDHANSHUSINGH4732)
-
-Thank you for visiting my portfolio!
+- Email: [sudhanshusingh993614@gmail.com](mailto:sudhanshusingh993614@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/sudhanshu-singh-621130226/)
+- [GitHub](https://github.com/SUDHANSHUSINGH4732)

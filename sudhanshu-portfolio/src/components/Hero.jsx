@@ -1,89 +1,90 @@
-import React from 'react';
-import Typewriter from 'typewriter-effect';
+import React, { useState } from 'react';
+import { FiArrowDown, FiArrowDownRight, FiArrowUpRight, FiCheck, FiCode, FiDatabase, FiFileText, FiLayers, FiServer } from 'react-icons/fi';
+import { profile } from '../data/profile';
+import { AnimatedMetric, Reveal } from './common/MotionEffects';
+import { MagneticLink } from './common/InteractionEffects';
 import SocialLinks from './common/SocialLinks';
-import AnimatedLaptop from './common/AnimatedLaptop';
-import { Link } from 'react-scroll';
 
-const Hero = () => {
-    return (
-        <section id="hero" className="relative flex flex-col items-center justify-center min-h-screen text-center bg-[#0a0a0f] pt-20 overflow-hidden">
-            {/* Animated background gradient */}
-            <div className="absolute inset-0 opacity-20 pointer-events-none">
-                <div className="absolute top-20 left-20 w-96 h-96 bg-[#6c63ff] rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
-                <div className="absolute top-40 right-20 w-96 h-96 bg-[#00d4ff] rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-2000"></div>
-                <div className="absolute -bottom-20 left-1/2 w-80 h-80 bg-[#FF6B9D] rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-pulse delay-4000"></div>
-            </div>
+const metrics = [
+  { number: 2, suffix: '+', label: 'years building in fintech' },
+  { number: 95, suffix: '%+', label: 'KYC field accuracy' },
+  { number: 1000, suffix: '+', label: 'document signings / month' },
+  { number: 40, prefix: '~', suffix: '%', label: 'less deployment time' },
+];
 
-            {/* Animated Laptop */}
-            <AnimatedLaptop />
-
-            {/* Content */}
-            <div className="relative z-10 px-4">
-                {/* Gradient Text Name */}
-                <h1 className="text-6xl md:text-7xl font-black mb-4 bg-gradient-to-r from-[#6c63ff] via-[#00d4ff] to-[#6c63ff] bg-clip-text text-transparent">
-                    SUDHANSHU SINGH
-                </h1>
-
-                {/* Typewriter Subtitle */}
-                <div className="mt-6 text-3xl md:text-4xl h-16 text-[#00d4ff] font-semibold">
-                    <Typewriter
-                        options={{
-                            strings: [
-                                'Python Developer',
-                                'Fintech Microservices Engineer',
-                                'ML Integration Specialist'
-                            ],
-                            autoStart: true,
-                            loop: true,
-                            deleteSpeed: 50,
-                        }}
-                    />
-                </div>
-
-                {/* Bio */}
-                <p className="mt-8 text-[#e0e0e0] max-w-2xl mx-auto text-lg leading-relaxed">
-                    Python Developer with 2 years of experience building production-grade microservices for the fintech domain. Delivered 5+ platforms — OCR-based KYC, eSign, IPO management, and REKYC — processing thousands of transactions monthly.
-                </p>
-
-                {/* CTA Buttons */}
-                <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
-                    <Link
-                        to="projects"
-                        smooth={true}
-                        duration={500}
-                        className="px-8 py-3 bg-gradient-to-r from-[#6c63ff] to-[#00d4ff] text-white font-semibold rounded-lg hover:shadow-xl hover:shadow-[#6c63ff]/60 transition-all cursor-pointer transform hover:scale-110 active:scale-95"
-                    >
-                        🚀 View Projects
-                    </Link>
-                    <a
-                        href="mailto:sudhanshusingh993614@gmail.com"
-                        className="px-8 py-3 border-2 border-[#00d4ff] text-[#00d4ff] font-semibold rounded-lg hover:bg-gradient-to-r hover:from-[#00d4ff] hover:to-[#6c63ff] hover:text-[#0a0a0f] hover:border-transparent transition-all cursor-pointer transform hover:scale-110 active:scale-95"
-                    >
-                        💌 Contact Me
-                    </a>
-                    <a
-                        href="/Sudhanshu_Singh_Resume.pdf"
-                        download="Sudhanshu_Singh_Resume.pdf"
-                        className="px-8 py-3 border-2 border-[#6c63ff] text-[#6c63ff] font-semibold rounded-lg hover:bg-gradient-to-r hover:from-[#6c63ff] hover:to-[#00d4ff] hover:text-white hover:border-transparent transition-all cursor-pointer transform hover:scale-110 active:scale-95"
-                    >
-                        📥 Download Resume
-                    </a>
-                </div>
-
-                {/* Social Links */}
-                <div className="mt-12">
-                    <SocialLinks />
-                </div>
-
-                {/* Scroll Indicator */}
-                <div className="mt-16 animate-bounce">
-                    <svg className="w-6 h-6 mx-auto text-[#00d4ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                    </svg>
-                </div>
-            </div>
-        </section>
-    );
+const workflowSteps = {
+  documents: { label: '01 / Document input', description: 'Identity and bank documents enter the workflow as scanned images or PDFs.' },
+  processing: { label: '02 / Document intelligence', description: 'OCR and a fine-tuned T5 model turn document text into structured fields.' },
+  async: { label: '03 / Background processing', description: 'Celery and Redis move longer-running tasks into asynchronous workers.' },
+  database: { label: '03 / Structured data', description: 'PostgreSQL stores the structured records used throughout the KYC workflow.' },
+  storage: { label: '03 / Document storage', description: 'AWS S3 provides secure storage for documents used by the platform.' },
 };
 
-export default Hero;
+const services = [
+  { id: 'async', Icon: FiLayers, name: 'Celery + Redis', detail: 'Async processing' },
+  { id: 'database', Icon: FiDatabase, name: 'PostgreSQL', detail: 'Structured data' },
+  { id: 'storage', Icon: FiServer, name: 'AWS S3', detail: 'Document storage' },
+];
+
+function ArchitectureVisual() {
+  const [selected, setSelected] = useState('processing');
+  const stepProps = (id) => ({
+    type: 'button',
+    'aria-pressed': selected === id,
+    'aria-controls': 'architecture-explanation',
+    onClick: () => setSelected(id),
+  });
+
+  return (
+    <div className="architecture-visual" role="group" aria-label="Explore the KYC architecture">
+      <div className="architecture-topline"><span className="status-dot" aria-hidden="true" /> KYC workflow · simplified example <FiArrowUpRight aria-hidden="true" /></div>
+      <div className="architecture-canvas">
+        <div className="diagram-heading"><span>DOCUMENT INTELLIGENCE</span><span>SELECT A STEP ↓</span></div>
+        <button className="document-node diagram-stage" {...stepProps('documents')}><FiFileText aria-hidden="true" /><span className="stage-copy"><strong>Unstructured documents</strong><span>Aadhaar · PAN · Bank details</span></span><span className="node-step" aria-hidden="true">01</span></button>
+        <div className="diagram-connector" aria-hidden="true"><span>EXTRACT & PROCESS</span></div>
+        <button className="service-node diagram-stage" {...stepProps('processing')}>
+          <span className="service-icon"><FiCode aria-hidden="true" /></span>
+          <span className="stage-copy"><span className="service-label">THE INTELLIGENCE LAYER</span><strong>Python microservices</strong><span className="service-stack">Flask / OCR / Fine-tuned T5</span></span>
+          <span className="node-step" aria-hidden="true">02</span>
+        </button>
+        <div className="diagram-branches" aria-hidden="true"><span /><span /><span /></div>
+        <div className="diagram-services">
+          {services.map(({ id, Icon, name, detail }) => <button key={id} className="diagram-stage" {...stepProps(id)}><Icon aria-hidden="true" /><strong>{name}</strong><span>{detail}</span></button>)}
+        </div>
+        <div className="diagram-output"><span><FiCheck aria-hidden="true" /> Structured JSON output</span><span aria-hidden="true">03</span></div>
+      </div>
+      <div className="architecture-bottomline architecture-insight">
+        <span>{workflowSteps[selected].label}</span>
+        <p id="architecture-explanation" aria-live="polite" aria-atomic="true"><span className="stage-explanation" key={selected}>{workflowSteps[selected].description}</span></p>
+      </div>
+      <div className="architecture-note" aria-hidden="true"><span className="note-spark">✳</span> Less manual work.<br />More meaningful results.</div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  return (
+    <section id="hero" className="hero-section" aria-labelledby="hero-title">
+      <div className="section-shell">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow hero-eyebrow"><span /> BACKEND ENGINEERING · FINTECH · DOCUMENT AI</p>
+            <h1 id="hero-title">Sudhanshu Singh.<br /><span>Python developer.</span></h1>
+            <p className="hero-role">Backend APIs, microservices & document processing</p>
+            <p className="hero-description">I’m a Python developer with 2+ years of fintech experience at Meon Technologies. I build Flask and Django services for identity verification, digital signing, and IPO bidding—from database design to deployment.</p>
+            <div className="hero-actions">
+              <MagneticLink className="button button-primary" href="#projects">View my projects <FiArrowUpRight aria-hidden="true" /></MagneticLink>
+              <MagneticLink className="button button-secondary" href={profile.resume} download="Sudhanshu_Singh_Resume.pdf">Download résumé <FiArrowDown aria-hidden="true" /></MagneticLink>
+            </div>
+            <div className="hero-socials"><SocialLinks includeEmail /></div>
+          </div>
+          <ArchitectureVisual />
+        </div>
+        <div className="impact-strip" aria-label="Professional highlights">
+          {metrics.map(({ label, ...metric }, index) => <Reveal className="impact-item" key={label} delay={index * 70}><AnimatedMetric {...metric} /><span>{label}</span></Reveal>)}
+          <a className="discover-link" href="#projects" aria-label="Discover selected projects"><FiArrowDownRight aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+  );
+}

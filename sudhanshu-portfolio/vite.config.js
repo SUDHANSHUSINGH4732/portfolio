@@ -6,6 +6,7 @@ export default defineConfig({
   server: {
     port: 3000,
     open: true,
+    allowedHosts: ['auto-bold-injured-singer.trycloudflare.com'],
   },
   build: {
     outDir: 'dist',
